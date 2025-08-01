@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>String Art Generator</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Cropper.js CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/> 
+</head>
+<body>
+  <!-- Canvas Area -->
+  <div id="canvas-wrapper">
+    <div id="canvas-container">
+      <!-- Canvas for String Art -->
+    <canvas id="art-canvas"></canvas>
+    </div>
+  </div>
+  <!-- Right Control Pane -->
+  <div id="control-pane">
+    <h3>🎨 String Art Generator</h3>
+    <hr>
+    <div class="mb-3">
+      <label for="imageUpload" class="form-label">Upload Image</label>
+      <input type="file" class="form-control" id="imageUpload" accept="image/*">
+    </div>
+    <!-- Dark Mode Toggle -->
+    <div class="mb-3 form-check form-switch">
+      <input class="form-check-input" type="checkbox" id="toggleDarkMode">
+      <label class="form-check-label" for="toggleDarkMode">Dark Mode</label>
+    </div>
+    <!-- Add these inside your control pane -->
+    <div class="mb-3">
+      <label class="form-label">Pin Shape</label>
+      <div class="d-flex gap-2">
+        <button type="button" id="circlePinsBtn" class="pin-shape-btn selected" aria-checked="true">
+          <span class="checkmark">&#10003;</span> Circle
+        </button>
+        <button type="button" id="squarePinsBtn" class="pin-shape-btn" aria-checked="false">
+          <span class="checkmark" style="visibility:hidden">&#10003;</span> Square
+        </button>
+        <button type="button" id="hexagonPinsBtn" class="pin-shape-btn" aria-checked="false">
+        <span class="checkmark" style="visibility:hidden">&#10003;</span> Hexagon
+        </button>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="numPins" class="form-label">Number of Pins</label>
+      <input type="number" class="form-control" id="numPins" value="300" min="10">
+    </div>
+    <div class="mb-3">
+      <label for="numChords" class="form-label">Number of Chords</label>
+      <input type="number" class="form-control" id="numChords" value="4000" min="100">
+    </div>
+    <div class="mb-3">
+      <label for="lineWeight" class="form-label">Line Weight</label>
+      <input type="number" class="form-control" id="lineWeight" value="20" min="1">
+    </div>
+    <div class="mb-3">
+      <button id="generateBtn" class="btn btn-primary w-100">Generate String Art</button>
+    </div>
+    <div class="mb-3">
+      <button id="downloadStepsBtn" class="btn btn-secondary w-100">Download Steps</button>
+    </div>
+    <div class="mb-3">
+      <button id="downloadSVGBtn" class="btn btn-secondary w-100">Download as SVG</button>
+    </div>
+    <!-- Progress Section (hidden when not generating) -->
+    <div class="mb-3" id="progressSection" style="display: none;">
+      <label class="form-label">Progress</label>
+      <div id="progressContainer">
+        <div class="progress">
+          <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%">0%</div>
+        </div>
+        <div id="progressMessage" style="display: none; margin-top: 10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Image Cropping -->
+  <div class="modal fade" id="cropModal" tabindex="-1" aria-labelledby="cropModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width:90%;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cropModalLabel">Crop Image</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="cropImage" src="" alt="Crop Image">
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cropConfirmBtn" class="btn btn-primary" data-bs-dismiss="modal">Crop &amp; Use Image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Cropper.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <!-- Application Logic -->
+  <script src="string-art.js"></script>
+</body>
+</html>
